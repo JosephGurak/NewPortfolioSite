@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   certsByLevel,
   expertCert,
+  partnerCerts,
   type Certification,
 } from '../data/certifications.ts'
 import {
@@ -137,11 +138,11 @@ export function HomePage() {
           <div className="container reveal">
             <header className="section-head">
               <p className="section-kicker">Nexthink credentials</p>
-              <h2 className="section-title">Twelve certifications, Expert spotlight</h2>
+              <h2 className="section-title">Sixteen certifications, Expert spotlight</h2>
               <p className="section-lead">
                 Formal depth across NQL, DEX automation, platform administration, and experience
-                management, earned while using Nexthink in an IT support context, not as a
-                full-time DEX engineer role.
+                management, plus the full Nexthink Partner track, backing my day to day work as a
+                DEX engineer.
               </p>
             </header>
 
@@ -184,6 +185,39 @@ export function HomePage() {
                   alt={`${expertCert.title} certificate preview`}
                 />
               </button>
+            </div>
+
+            <div className="partner-panel">
+              <div className="partner-panel-copy">
+                <span className="level-chip">Partner</span>
+                <h3>Nexthink Partner Certified</h3>
+                <div className="partner-stat">
+                  <strong>
+                    {partnerCerts.length} / {partnerCerts.length}
+                  </strong>
+                  <span>Partner tracks</span>
+                </div>
+                <p>
+                  Product, sales, technical demo, and managed service delivery, completed November
+                  2026.
+                </p>
+              </div>
+              <ul className="partner-badges">
+                {partnerCerts.map((cert) => (
+                  <li key={cert.id}>
+                    <button
+                      type="button"
+                      className="partner-badge"
+                      onClick={() => setActiveCert(cert)}
+                      aria-label={`Open ${cert.title} certificate`}
+                    >
+                      {cert.badge ? <img src={asset(cert.badge)} alt="" /> : null}
+                      <span className="partner-badge-name">{cert.shortTitle ?? cert.title}</span>
+                      <span className="partner-badge-date">{cert.issued}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {certsByLevel.map((group) => (
@@ -239,15 +273,15 @@ export function HomePage() {
           <div className="container reveal">
             <header className="section-head">
               <p className="section-kicker">About</p>
-              <h2 className="section-title">EUC engineer path into DEX</h2>
+              <h2 className="section-title">From EUC engineering to DEX</h2>
             </header>
             <p className="about-text">
-              I work as an EUC engineer with platform administration and endpoint ownership, using
-              Nexthink as a core part of how I understand and improve the digital workplace. I have
-              invested in Nexthink certifications (including Expert, NQL, and DEX Automation) and
-              build endpoint automation and desktop tools that improve day to day experience for
-              people and EUC teams. I am targeting Digital Employee Experience roles where that
-              combination of platform fluency, scripting, and practical tooling matters.
+              I work as a DEX engineer, building on an EUC background in platform administration
+              and endpoint ownership. Nexthink is at the center of how I measure and improve the
+              digital workplace. I have invested in Nexthink certifications (including Expert, NQL,
+              DEX Automation, and the full Partner track) and build endpoint automation and desktop
+              tools that improve day to day experience for employees and IT teams. The work I care
+              about most is where platform fluency, scripting, and practical tooling meet.
             </p>
           </div>
         </section>
@@ -259,8 +293,8 @@ export function HomePage() {
               <h2 className="section-title">Let&apos;s talk DEX</h2>
             </header>
             <p className="contact-text">
-              Open to conversations about Digital Employee Experience, Nexthink adjacent roles, and
-              EUC tooling that makes work feel lighter.
+              Open to conversations about Digital Employee Experience, Nexthink, and EUC tooling
+              that makes work feel lighter.
             </p>
             <div className="contact-links">
               <a className="btn btn-primary" href={`mailto:${siteMeta.email}`}>

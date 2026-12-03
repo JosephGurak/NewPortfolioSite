@@ -1,4 +1,4 @@
-export type CertLevel = 'Expert' | 'Practitioner' | 'Professional' | 'Associate'
+export type CertLevel = 'Expert' | 'Practitioner' | 'Professional' | 'Associate' | 'Partner'
 
 export type Certification = {
   id: string
@@ -10,6 +10,10 @@ export type Certification = {
   thumb: string
   /** Full Nexthink Certified / Learn verification URL */
   verifyUrl: string | null
+  /** Round badge image, used for Partner credentials */
+  badge?: string
+  /** Short label shown under a badge */
+  shortTitle?: string
 }
 
 export function certVerifyPath(certId: string): string {
@@ -146,9 +150,59 @@ export const certifications: Certification[] = [
     thumb: 'certs/thumbs/joseph-gurak-39122e7b-0187-4430-824b-621c3dced0f7-certificate.png',
     verifyUrl: null,
   },
+  {
+    id: 'cdc026de-a83a-483a-85a3-475a5e0a12c4',
+    title: 'Partner DEX Managed Services',
+    shortTitle: 'DEX Managed Services',
+    level: 'Partner',
+    issued: 'November 20, 2026',
+    validThrough: 'November 19, 2028',
+    pdf: 'certs/joseph-gurak-cdc026de-a83a-483a-85a3-475a5e0a12c4-certificate.pdf',
+    thumb: 'certs/thumbs/joseph-gurak-cdc026de-a83a-483a-85a3-475a5e0a12c4-certificate.png',
+    badge: 'certs/badges/cdc026de-a83a-483a-85a3-475a5e0a12c4.png',
+    verifyUrl: 'https://www.credential.net/cdc026de-a83a-483a-85a3-475a5e0a12c4',
+  },
+  {
+    id: '0d4d741e-6271-4486-ad5a-e7adca0df9b6',
+    title: 'Partner Technical Sales',
+    shortTitle: 'Technical Sales',
+    level: 'Partner',
+    issued: 'November 17, 2026',
+    validThrough: 'November 16, 2028',
+    pdf: 'certs/joseph-gurak-0d4d741e-6271-4486-ad5a-e7adca0df9b6-certificate.pdf',
+    thumb: 'certs/thumbs/joseph-gurak-0d4d741e-6271-4486-ad5a-e7adca0df9b6-certificate.png',
+    badge: 'certs/badges/0d4d741e-6271-4486-ad5a-e7adca0df9b6.png',
+    verifyUrl: 'https://www.credential.net/0d4d741e-6271-4486-ad5a-e7adca0df9b6',
+  },
+  {
+    id: '67b86a6f-4147-4703-a9fe-2d559f6efe90',
+    title: 'Partner Sales',
+    shortTitle: 'Sales',
+    level: 'Partner',
+    issued: 'November 4, 2026',
+    validThrough: 'November 3, 2028',
+    pdf: 'certs/joseph-gurak-67b86a6f-4147-4703-a9fe-2d559f6efe90-certificate.pdf',
+    thumb: 'certs/thumbs/joseph-gurak-67b86a6f-4147-4703-a9fe-2d559f6efe90-certificate.png',
+    badge: 'certs/badges/67b86a6f-4147-4703-a9fe-2d559f6efe90.png',
+    verifyUrl: 'https://www.credential.net/67b86a6f-4147-4703-a9fe-2d559f6efe90',
+  },
+  {
+    id: '91725809-caa8-4de6-8c13-2237d4e8f0d3',
+    title: 'Partner Product Basics',
+    shortTitle: 'Product Basics',
+    level: 'Partner',
+    issued: 'November 30, 2026',
+    validThrough: 'November 30, 2027',
+    pdf: 'certs/joseph-gurak-91725809-caa8-4de6-8c13-2237d4e8f0d3-certificate.pdf',
+    thumb: 'certs/thumbs/joseph-gurak-91725809-caa8-4de6-8c13-2237d4e8f0d3-certificate.png',
+    badge: 'certs/badges/91725809-caa8-4de6-8c13-2237d4e8f0d3.png',
+    verifyUrl: 'https://www.credential.net/91725809-caa8-4de6-8c13-2237d4e8f0d3',
+  },
 ]
 
 export const expertCert = certifications.find((c) => c.level === 'Expert')!
+
+export const partnerCerts = certifications.filter((c) => c.level === 'Partner')
 
 export const certsByLevel: { level: CertLevel; items: Certification[] }[] = (
   ['Practitioner', 'Professional', 'Associate'] as CertLevel[]

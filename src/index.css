@@ -637,6 +637,111 @@ button {
   color: var(--ink-soft);
 }
 
+/* —— Partner panel —— */
+.partner-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.75rem;
+  align-items: center;
+  margin: -1.25rem 0 2.75rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+  color: #f4f8fb;
+}
+
+.partner-panel-copy h3 {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  font-weight: 650;
+}
+
+.partner-panel-copy p {
+  margin: 0;
+  color: rgba(244, 248, 251, 0.78);
+  line-height: 1.55;
+}
+
+.partner-stat {
+  display: grid;
+  margin: 0 0 0.9rem;
+}
+
+.partner-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 650;
+  color: var(--teal-300);
+}
+
+.partner-stat span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 248, 251, 0.6);
+}
+
+.partner-badges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-badge {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.partner-badge img {
+  width: min(112px, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s ease;
+}
+
+.partner-badge:hover img,
+.partner-badge:focus-visible img {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.partner-badge-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.partner-badge-date {
+  font-size: 0.7rem;
+  color: rgba(244, 248, 251, 0.6);
+}
+
+@media (max-width: 860px) {
+  .partner-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .partner-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+}
+
 /* —— Lightbox —— */
 .lightbox {
   position: fixed;

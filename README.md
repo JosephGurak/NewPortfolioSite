@@ -1,6 +1,6 @@
 # Joseph Gurak — Portfolio
 
-DEX-focused personal site for GitHub Pages: Nexthink credentials, endpoint automation, and project work framed for Digital Employee Experience roles.
+DEX-focused personal site for GitHub Pages: Nexthink credentials, endpoint automation, and project work framed around Digital Employee Experience work.
 
 ## Local development
 

@@ -125,7 +125,7 @@ export const siteMeta = {
   name: 'Joseph Gurak',
   headline: 'Building better digital employee experience',
   supporting:
-    'As an EUC engineer I use Nexthink with certified depth across NQL, DEX automation, and platform administration, while shipping endpoint tooling and practical apps that reduce friction for people at work.',
+    'As a DEX engineer I use Nexthink with certified depth across NQL, DEX automation, and platform administration, while shipping endpoint tooling and practical apps that reduce friction for people at work.',
   email: 'josephgurak@outlook.com',
   github: 'https://github.com/JosephGurak',
   location: 'United States',
